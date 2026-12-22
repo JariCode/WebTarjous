@@ -854,8 +854,14 @@ a:focus-visible {
 }
 
 /* ---------- Dialogit ---------- */
+/* Tausta ei vieri, kun ikkuna on auki. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 .modal {
   --s: 5px;
+  overscroll-behavior: contain;
   width: min(32rem, calc(100vw - 2rem));
   max-height: calc(100vh - 2rem);
   /* dvh huomioi iPhonen Safarin työkalupalkin; vanhat selaimet käyttävät edellistä riviä. */
