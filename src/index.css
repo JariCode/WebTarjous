@@ -467,7 +467,8 @@ a:focus-visible {
   border: 1px solid var(--border);
   border-radius: 0;
   background: var(--field);
-  font-size: 0.95rem;
+  /* Vähintään 16 px, jotta iOS Safari ei zoomaa kenttään napautettaessa. */
+  font-size: 1rem;
 }
 
 .input:hover {
@@ -857,6 +858,8 @@ a:focus-visible {
   --s: 5px;
   width: min(32rem, calc(100vw - 2rem));
   max-height: calc(100vh - 2rem);
+  /* dvh huomioi iPhonen Safarin työkalupalkin; vanhat selaimet käyttävät edellistä riviä. */
+  max-height: calc(100dvh - 2rem);
   padding: 1.5rem;
   border: 0;
   background: var(--card);

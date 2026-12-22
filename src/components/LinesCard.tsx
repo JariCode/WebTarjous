@@ -2,6 +2,7 @@ import { useId, useState, type ReactNode } from 'react';
 import type { LineField, LineInput } from '../types';
 import { parseLine } from '../lib/calc';
 import { formatCents, formatQuantityWithUnit } from '../lib/format';
+import { MAX_DESCRIPTION, MAX_NUMBER, MAX_UNIT } from '../lib/limits';
 import { Card } from './Card';
 import { TextField } from './Field';
 
@@ -140,6 +141,7 @@ function LineRow<T extends LineInput>({
             required
             value={line.description}
             onChange={(text) => set('description', text)}
+            maxLength={MAX_DESCRIPTION}
             placeholder="esim. Verkkosivujen suunnittelu"
             error={visibleError('description', line.description)}
             autoFocus={autoFocus}
@@ -151,6 +153,7 @@ function LineRow<T extends LineInput>({
             inputMode="decimal"
             value={line.quantity}
             onChange={(text) => set('quantity', text)}
+            maxLength={MAX_NUMBER}
             error={visibleError('quantity', line.quantity)}
             className="line-qty"
           />
@@ -158,6 +161,7 @@ function LineRow<T extends LineInput>({
             label="Yksikkö"
             value={line.unit}
             onChange={(text) => set('unit', text)}
+            maxLength={MAX_UNIT}
             placeholder="kpl"
             className="line-unit"
           />
@@ -167,6 +171,7 @@ function LineRow<T extends LineInput>({
             inputMode="decimal"
             value={line.price}
             onChange={(text) => set('price', text)}
+            maxLength={MAX_NUMBER}
             placeholder="0,00"
             error={visibleError('price', line.price)}
             className="line-price"
@@ -179,6 +184,7 @@ function LineRow<T extends LineInput>({
             suffix="%"
             value={line.vatRate}
             onChange={(text) => set('vatRate', text)}
+            maxLength={MAX_NUMBER}
             error={visibleError('vatRate', line.vatRate)}
             className="line-vat"
           />

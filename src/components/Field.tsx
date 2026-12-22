@@ -14,6 +14,8 @@ interface TextFieldProps {
   autoComplete?: string;
   placeholder?: string;
   list?: string;
+  /** Kentän enimmäispituus merkkeinä. */
+  maxLength?: number;
   /** Yksikkö heti kentän perässä, esim. "%" tai "päivää". */
   suffix?: string;
   /** Kentän viereen näytettävä teksti, esim. laskettu päättymispäivä. */
@@ -34,6 +36,7 @@ export function TextField({
   autoComplete,
   placeholder,
   list,
+  maxLength,
   suffix,
   after,
   numeric = false,
@@ -62,6 +65,7 @@ export function TextField({
           autoComplete={autoComplete ?? 'off'}
           placeholder={placeholder}
           list={list}
+          maxLength={maxLength}
           autoFocus={autoFocus}
           aria-required={required || undefined}
           aria-invalid={error ? true : undefined}
@@ -95,9 +99,10 @@ interface TextAreaFieldProps {
   error?: string;
   rows?: number;
   hint?: string;
+  maxLength?: number;
 }
 
-export function TextAreaField({ label, value, onChange, error, rows = 3, hint }: TextAreaFieldProps) {
+export function TextAreaField({ label, value, onChange, error, rows = 3, hint, maxLength }: TextAreaFieldProps) {
   const id = useId();
   const errorId = `${id}-error`;
   const hintId = `${id}-hint`;
@@ -117,6 +122,7 @@ export function TextAreaField({ label, value, onChange, error, rows = 3, hint }:
         id={id}
         className="input textarea"
         rows={rows}
+        maxLength={maxLength}
         value={value}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}

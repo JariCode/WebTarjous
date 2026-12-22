@@ -1,28 +1,26 @@
 # WebTarjous
 
-Geneerinen tarjouslaskuri verkkopalveluille. Täytä tarjoajan ja asiakkaan tiedot sekä tarjousrivit, katso tarjous esikatseluna ja tulosta se PDF:ksi selaimen omalla tulostuksella.
+Tarjouslaskuri verkkopalveluille. Täytä tarjoajan ja asiakkaan tiedot sekä tarjousrivit, katso valmis tarjous esikatseluna ja tulosta se PDF:ksi selaimen omalla tulostuksella.
 
 ## Ominaisuudet
 
-- Tarjoajan, asiakkaan ja tarjouksen perustiedot, voimassaolo ja laskettu päättymispäivä
-- Rivit kahdessa osassa: Työ ja palvelut sekä Muut kulut
-- Muut kulut joko sisältyvät hintaan tai asiakas maksaa ne itse (näytetään erikseen arviona)
-- Vapaa ALV-prosentti riveittäin, yhteenveto kannoittain
-- ALV 0 % -peruste tarjoukseen, kun 0 %:n rivejä on
-- Rahat lasketaan sentteinä kokonaislukuina
-- Esikatselu paperina ja A4-tulostus PDF:ksi
-- Toimii puhelimella ja näppäimistöllä
+- Tarjoajan ja asiakkaan tiedot sekä oma logo
+- Tarjouksen numero, päiväys ja voimassaolo päivinä, päättymispäivä lasketaan valmiiksi
+- Työ ja palvelut sekä muut kulut omina osinaan
+- Muut kulut joko sisältyvät hintaan tai asiakas maksaa ne itse
+- ALV-prosentti riveittäin, myös 0 % ja sen peruste
+- Esikatselu näyttää täsmälleen saman kuin PDF
+- Toimii tietokoneella ja puhelimella, myös sovelluksena (PWA)
 
 ## Tietosuoja
 
-Tiedot tallentuvat vain selaimen välilehden sessionStorageen ja poistuvat, kun välilehti suljetaan. Sovelluksessa ei ole taustapalvelinta, ulkoisia rajapintoja, kirjautumista, mainoksia eikä seurantaa.
+Tiedot tallentuvat vain selaimen välilehteen ja poistuvat, kun välilehti suljetaan. Sovelluksessa ei ole taustapalvelinta, kirjautumista, mainoksia eikä seurantaa.
 
 ## Tekniikat
 
 - React ja TypeScript
 - Vite
 - oxlint
-- Pelkkä CSS, ei ulkoisia fontteja tai kirjastoja
 
 ## Käynnistys
 
@@ -36,7 +34,6 @@ Tuotantoversio:
 ```bash
 npm run lint
 npm run build
-npm run preview
 ```
 
-Valmis sivusto syntyy `dist`-kansioon.
+Valmis sivusto syntyy dist-kansioon.

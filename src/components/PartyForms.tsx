@@ -2,6 +2,7 @@ import type { Customer, OfferInfo, Provider } from '../types';
 import { addDaysIso, formatDateFi } from '../lib/dates';
 import { parseValidDays } from '../lib/numbers';
 import { dateError, emailError, requiredError, validDaysError } from '../lib/validation';
+import { MAX_NUMBER, MAX_TEXT } from '../lib/limits';
 import { Card } from './Card';
 import { TextField } from './Field';
 import { LogoPicker } from './LogoPicker';
@@ -25,6 +26,7 @@ export function ProviderForm({ value, onChange, showAllErrors, logo, onLogoChang
           required
           value={value.name}
           onChange={(text) => onChange('name', text)}
+          maxLength={MAX_TEXT}
           autoComplete="organization"
           placeholder="Esimerkki Oy"
           error={showAllErrors ? requiredError(value.name, 'Anna tarjoajan nimi.') : undefined}
@@ -33,6 +35,7 @@ export function ProviderForm({ value, onChange, showAllErrors, logo, onLogoChang
           label="Y-tunnus"
           value={value.businessId}
           onChange={(text) => onChange('businessId', text)}
+          maxLength={MAX_TEXT}
           placeholder="1234567-8"
         />
         <TextField
@@ -41,6 +44,7 @@ export function ProviderForm({ value, onChange, showAllErrors, logo, onLogoChang
           inputMode="email"
           value={value.email}
           onChange={(text) => onChange('email', text)}
+          maxLength={MAX_TEXT}
           placeholder="testi@example.com"
           error={emailError(value.email)}
         />
@@ -50,6 +54,7 @@ export function ProviderForm({ value, onChange, showAllErrors, logo, onLogoChang
           inputMode="tel"
           value={value.phone}
           onChange={(text) => onChange('phone', text)}
+          maxLength={MAX_TEXT}
           placeholder="+358 40 000 0000"
         />
       </div>
@@ -73,6 +78,7 @@ export function CustomerForm({ value, onChange, showAllErrors }: CustomerFormPro
           required
           value={value.name}
           onChange={(text) => onChange('name', text)}
+          maxLength={MAX_TEXT}
           placeholder="Matti Meikäläinen"
           error={showAllErrors ? requiredError(value.name, 'Anna asiakkaan nimi.') : undefined}
         />
@@ -80,6 +86,7 @@ export function CustomerForm({ value, onChange, showAllErrors }: CustomerFormPro
           label="Yritys"
           value={value.company}
           onChange={(text) => onChange('company', text)}
+          maxLength={MAX_TEXT}
           placeholder="Asiakas Oy"
         />
         <TextField
@@ -88,6 +95,7 @@ export function CustomerForm({ value, onChange, showAllErrors }: CustomerFormPro
           inputMode="email"
           value={value.email}
           onChange={(text) => onChange('email', text)}
+          maxLength={MAX_TEXT}
           placeholder="asiakas@example.com"
           error={emailError(value.email)}
         />
@@ -112,6 +120,7 @@ export function OfferForm({ value, onChange }: OfferFormProps) {
           label="Tarjouksen numero"
           value={value.number}
           onChange={(text) => onChange('number', text)}
+          maxLength={MAX_TEXT}
           placeholder="2027-001"
         />
         <TextField
@@ -127,6 +136,7 @@ export function OfferForm({ value, onChange }: OfferFormProps) {
           numeric
           value={value.validDays}
           onChange={(text) => onChange('validDays', text)}
+          maxLength={MAX_NUMBER}
           error={validDaysError(value.validDays)}
           suffix="päivää"
           after={endDate ? `${formatDateFi(endDate)} asti` : ''}

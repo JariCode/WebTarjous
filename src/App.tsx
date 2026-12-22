@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { ExpenseLineInput, LineInput, Quote } from './types';
 import { computeTotals } from './lib/calc';
 import { createEmptyQuote, createExpenseLine, createWorkLine, VAT_SUGGESTIONS } from './lib/defaults';
+import { MAX_NOTES, MAX_VAT_REASON } from './lib/limits';
 import { loadQuote, saveQuote } from './lib/storage';
 import { getPrintProblems } from './lib/validation';
 import { Card } from './components/Card';
@@ -147,6 +148,7 @@ export default function App() {
                 label="ALV 0 % -peruste (näkyy tarjouksessa)"
                 value={quote.vatZeroReason}
                 onChange={(value) => setField('vatZeroReason', value)}
+                maxLength={MAX_VAT_REASON}
                 error={
                   quote.vatZeroReason.trim() === ''
                     ? 'Kirjoita peruste, koska tarjouksessa on 0 %:n rivejä.'
@@ -154,7 +156,13 @@ export default function App() {
                 }
               />
             )}
-            <TextAreaField label="Lisätiedot" value={quote.notes} onChange={(value) => setField('notes', value)} rows={4} />
+            <TextAreaField
+              label="Lisätiedot"
+              value={quote.notes}
+              onChange={(value) => setField('notes', value)}
+              rows={4}
+              maxLength={MAX_NOTES}
+            />
           </Card>
 
           <datalist id={VAT_LIST_ID}>

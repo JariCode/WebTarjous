@@ -1,4 +1,5 @@
 import type { Customer, ExpenseLineInput, LineInput, OfferInfo, Provider, Quote } from '../types';
+import { MAX_STORED_FIELD } from './limits';
 import { isAllowedLogoDataUrl } from './logo';
 
 // sessionStorage: tiedot säilyvät sivun päivityksessä mutta poistuvat, kun välilehti suljetaan.
@@ -19,7 +20,7 @@ function pickStrings<K extends string>(value: unknown, keys: readonly K[]): Reco
   const result: Partial<Record<K, string>> = {};
   for (const key of keys) {
     const field = value[key];
-    if (typeof field !== 'string' || field.length > 5000) return null;
+    if (typeof field !== 'string' || field.length > MAX_STORED_FIELD) return null;
     result[key] = field;
   }
   // Kaikki avaimet on nyt tarkistettu, joten tyyppimuunnos on turvallinen.
