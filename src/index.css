@@ -11,6 +11,8 @@
   --danger: #b4232f;
   --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
   --topbar-h: 64px;
+  /* Sivun yläreunus: sama arvo asettelussa ja esikatselun sticky-kohdassa, jottei esikatselu nytkähdä. */
+  --page-gap: 1.25rem;
 
   color-scheme: light;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -233,7 +235,7 @@ a:focus-visible {
   top: 0;
   z-index: 20;
   background: rgb(238 240 248 / 0.94);
-  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 var(--border);
   backdrop-filter: blur(6px);
 }
 
@@ -245,7 +247,7 @@ a:focus-visible {
   max-width: 1440px;
   min-height: var(--topbar-h);
   margin: 0 auto;
-  padding: 0.5rem 1rem;
+  padding: 0 1rem;
 }
 
 .topbar-actions {
@@ -303,7 +305,7 @@ a:focus-visible {
   gap: 1.5rem;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 1.25rem 1rem;
+  padding: var(--page-gap) 1rem;
 }
 
 .form-col {
@@ -339,11 +341,16 @@ a:focus-visible {
   }
 
   /* Esikatselu pysyy paikallaan yläpalkin alla, kun lomaketta vieritetään. */
+  /* Leveällä palkin korkeus on kiinteä, jotta sticky-kohta vastaa esikatselun alkukohtaa. */
+  .topbar-inner {
+    height: var(--topbar-h);
+  }
+
   .preview-col {
     position: sticky;
-    top: calc(var(--topbar-h) + 0.75rem);
+    top: calc(var(--topbar-h) + var(--page-gap));
     align-self: start;
-    max-height: calc(100vh - var(--topbar-h) - 1.5rem);
+    max-height: calc(100vh - var(--topbar-h) - var(--page-gap) * 2);
     overflow: auto;
     overscroll-behavior: contain;
   }
