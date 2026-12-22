@@ -38,6 +38,14 @@ export default function App() {
     setQuote((previous) => ({ ...previous, [key]: value }));
   }
 
+  /** Kokeilee tallennusta ennen kuin logo otetaan käyttöön. Palauttaa false, jos tila ei riitä. */
+  function handleLogoChange(logo: string): boolean {
+    const next: Quote = { ...quote, logo };
+    if (logo !== '' && saveQuote(next) === 'quota') return false;
+    setQuote(next);
+    return true;
+  }
+
   function handlePrint() {
     const found = getPrintProblems(quote, totals);
     if (found.length > 0) {
@@ -74,6 +82,8 @@ export default function App() {
             value={quote.provider}
             showAllErrors={showAllErrors}
             onChange={(field, value) => setField('provider', { ...quote.provider, [field]: value })}
+            logo={quote.logo}
+            onLogoChange={handleLogoChange}
           />
           <CustomerForm
             value={quote.customer}

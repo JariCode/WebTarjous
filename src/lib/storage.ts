@@ -1,4 +1,5 @@
 import type { Customer, ExpenseLineInput, LineInput, OfferInfo, Provider, Quote } from '../types';
+import { isAllowedLogoDataUrl } from './logo';
 
 // sessionStorage: tiedot säilyvät sivun päivityksessä mutta poistuvat, kun välilehti suljetaan.
 const STORAGE_KEY = 'webtarjous:v1';
@@ -65,7 +66,10 @@ export function parseStoredQuote(value: unknown): Quote | null {
 
   if (!provider || !customer || !offer || !workLines || !expenseLines || !texts) return null;
 
-  return { provider, customer, offer, workLines, expenseLines, ...texts };
+  // Logo on vapaaehtoinen. Viallinen logo hylätään, mutta muut tiedot säilyvät.
+  const logo = typeof data.logo === 'string' && isAllowedLogoDataUrl(data.logo) ? data.logo : '';
+
+  return { provider, customer, offer, workLines, expenseLines, ...texts, logo };
 }
 
 export function loadQuote(): Quote | null {
@@ -82,11 +86,24 @@ export function loadQuote(): Quote | null {
   }
 }
 
-export function saveQuote(quote: Quote): void {
+// 'quota' = tila loppui, 'error' = tallennus ei muuten onnistunut (esim. estetty selaimessa).
+export type SaveResult = 'ok' | 'quota' | 'error';
+
+function isQuotaError(error: unknown): boolean {
+  // instanceof kaventaa unknown-tyypin DOMExceptioniksi, jolloin name ja code ovat käytettävissä.
+  return (
+    error instanceof DOMException &&
+    (error.name === 'QuotaExceededError' || error.name === 'NS_ERROR_DOM_QUOTA_REACHED' || error.code === 22)
+  );
+}
+
+export function saveQuote(quote: Quote): SaveResult {
   try {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ version: VERSION, quote }));
-  } catch {
-    // Tallennus voi epäonnistua (esim. yksityinen selaustila tai täysi muisti). Sovellus toimii silti.
+    return 'ok';
+  } catch (error) {
+    // Sovellus toimii silti, vaikka tallennus epäonnistuisi.
+    return isQuotaError(error) ? 'quota' : 'error';
   }
 }
 

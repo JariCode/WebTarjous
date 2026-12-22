@@ -31,6 +31,10 @@ export function Preview({ quote, totals }: PreviewProps) {
           <p className="paper-provider">{provider.name.trim() || <span className="muted">Tarjoajan nimi</span>}</p>
           {provider.businessId.trim() && <p className="paper-small">Y-tunnus {provider.businessId.trim()}</p>}
         </div>
+        <div className="paper-head-side">
+        {quote.logo && (
+          <img className="paper-logo" src={quote.logo} alt={`${provider.name.trim() || 'Tarjoajan'} logo`} />
+        )}
         <dl className="paper-meta">
           {offer.number.trim() && (
             <div>
@@ -47,6 +51,7 @@ export function Preview({ quote, totals }: PreviewProps) {
             <dd>{validUntil ? formatDateFi(validUntil) : '–'}</dd>
           </div>
         </dl>
+        </div>
       </header>
 
       <div className="paper-parties">

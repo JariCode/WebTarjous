@@ -51,6 +51,8 @@ export interface Quote {
   expenseLines: ExpenseLineInput[];
   notes: string;
   vatZeroReason: string;
+  /** Tarjoajan logo data-URL-muodossa. Tyhjä merkkijono = ei logoa. */
+  logo: string;
 }
 
 // Tarkistettu rivi, jonka luvut ovat kokonaislukuja.

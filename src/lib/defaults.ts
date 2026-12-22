@@ -33,5 +33,6 @@ export function createEmptyQuote(): Quote {
     expenseLines: [],
     notes: DEFAULT_NOTES,
     vatZeroReason: DEFAULT_VAT_ZERO_REASON,
+    logo: '',
   };
 }

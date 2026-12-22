@@ -4,6 +4,7 @@ import { parseValidDays } from '../lib/numbers';
 import { dateError, emailError, requiredError, validDaysError } from '../lib/validation';
 import { Card } from './Card';
 import { TextField } from './Field';
+import { LogoPicker } from './LogoPicker';
 
 // keyof Provider = 'name' | 'businessId' | 'email' | 'phone'.
 // Näin onChange hyväksyy vain olemassa olevat kentät.
@@ -11,9 +12,11 @@ interface ProviderFormProps {
   value: Provider;
   onChange: (field: keyof Provider, value: string) => void;
   showAllErrors: boolean;
+  logo: string;
+  onLogoChange: (logo: string) => boolean;
 }
 
-export function ProviderForm({ value, onChange, showAllErrors }: ProviderFormProps) {
+export function ProviderForm({ value, onChange, showAllErrors, logo, onLogoChange }: ProviderFormProps) {
   return (
     <Card title="Tarjoaja">
       <div className="grid-2">
@@ -50,6 +53,7 @@ export function ProviderForm({ value, onChange, showAllErrors }: ProviderFormPro
           placeholder="+358 40 000 0000"
         />
       </div>
+      <LogoPicker logo={logo} providerName={value.name} onChange={onLogoChange} />
     </Card>
   );
 }

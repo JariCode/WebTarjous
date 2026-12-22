@@ -38,6 +38,21 @@
   color: var(--text-2);
 }
 
+.paper-head-side {
+  display: grid;
+  justify-items: end;
+  gap: 0.6rem;
+}
+
+/* Logo oikeassa yläkulmassa, enintään 160 × 64 px mittasuhteet säilyttäen. */
+.paper-logo {
+  display: block;
+  width: 160px;
+  height: 64px;
+  object-fit: contain;
+  object-position: right center;
+}
+
 .paper-meta {
   display: grid;
   gap: 0.15rem;
@@ -187,6 +202,14 @@
 
   .paper-meta div {
     justify-content: flex-start;
+  }
+
+  .paper-head-side {
+    justify-items: start;
+  }
+
+  .paper-logo {
+    object-position: left center;
   }
 
   .paper-table th,
