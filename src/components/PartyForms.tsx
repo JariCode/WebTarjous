@@ -45,7 +45,7 @@ export function ProviderForm({ value, onChange, showAllErrors, logo, onLogoChang
           value={value.email}
           onChange={(text) => onChange('email', text)}
           maxLength={MAX_TEXT}
-          placeholder="testi@example.com"
+          placeholder="tarjoaja@example.com"
           error={emailError(value.email)}
         />
         <TextField
