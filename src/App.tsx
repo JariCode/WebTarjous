@@ -17,6 +17,14 @@ import { Preview } from './components/Preview';
 
 const VAT_LIST_ID = 'vat-suggestions';
 
+function PrinterIcon() {
+  return (
+    <svg className="btn-icon" viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M4 1h8v4H4zM1 6h14v6h-3v3H4v-3H1zm4 4v3h6v-3zm7-3v1h1V7z" fillRule="evenodd" />
+    </svg>
+  );
+}
+
 export default function App() {
   // Funktio useStatelle: tallennettu tarjous luetaan vain kerran, ensimmäisellä renderöinnillä.
   const [quote, setQuote] = useState<Quote>(() => loadQuote() ?? createEmptyQuote());
@@ -65,19 +73,28 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <Logo />
-        <div className="topbar-actions">
-          <button type="button" className="btn btn-secondary pixel" onClick={() => setConfirmOpen(true)}>
-            Tyhjennä
-          </button>
-          <button type="button" className="btn btn-primary pixel wide-only" onClick={handlePrint}>
-            Tulosta PDF
-          </button>
+        <div className="topbar-inner">
+          <Logo />
+          <div className="topbar-actions">
+            {/* Kääre piirtää kovan varjon, koska clip-path leikkaisi painikkeen oman varjon. */}
+            <span className="btn-shadow">
+              <button type="button" className="btn btn-outline pixel" onClick={() => setConfirmOpen(true)}>
+                Tyhjennä
+              </button>
+            </span>
+            <span className="btn-shadow wide-only">
+              <button type="button" className="btn btn-primary pixel" onClick={handlePrint}>
+                <PrinterIcon />
+                Tulosta PDF
+              </button>
+            </span>
+          </div>
         </div>
       </header>
 
       <main className="layout">
         <div className="form-col">
+          <div className="party-grid">
           <ProviderForm
             value={quote.provider}
             showAllErrors={showAllErrors}
@@ -90,6 +107,7 @@ export default function App() {
             showAllErrors={showAllErrors}
             onChange={(field, value) => setField('customer', { ...quote.customer, [field]: value })}
           />
+          </div>
           <OfferForm
             value={quote.offer}
             onChange={(field, value) => setField('offer', { ...quote.offer, [field]: value })}
@@ -97,6 +115,9 @@ export default function App() {
 
           <LinesCard<LineInput>
             title="Työ ja palvelut"
+            variant="work"
+            addLabel="Lisää rivi"
+            priceHeader="á-hinta"
             lines={quote.workLines}
             onChange={(lines) => setField('workLines', lines)}
             createLine={createWorkLine}
@@ -106,6 +127,9 @@ export default function App() {
           />
           <LinesCard<ExpenseLineInput>
             title="Muut kulut"
+            variant="expense"
+            addLabel="Lisää kulu"
+            priceHeader="Hinta"
             lines={quote.expenseLines}
             onChange={(lines) => setField('expenseLines', lines)}
             createLine={createExpenseLine}

@@ -1,14 +1,29 @@
 /* Tarjouspaperi: näytöllä esikatselu, tulosteessa ainoa näkyvä osa. */
 .paper {
+  position: relative;
   display: grid;
-  gap: 1.4rem;
-  padding: 2rem;
+  gap: 1.25rem;
+  padding: 2rem 2rem 1.5rem;
   background: #fff;
   color: var(--text);
   border: 2px solid var(--text);
   box-shadow: 10px 10px 0 var(--text);
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   line-height: 1.45;
+}
+
+/* "Esikatselu = PDF" -merkki oikeassa yläkulmassa (vain näytöllä) */
+.paper-tag {
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  padding: 0.2rem 0.6rem;
+  background: var(--lime);
+  border: 2px solid var(--text);
+  box-shadow: 3px 3px 0 var(--text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  transform: rotate(3deg);
 }
 
 .paper-head {
@@ -17,24 +32,23 @@
   align-items: flex-start;
   gap: 1rem;
   flex-wrap: wrap;
-  padding-bottom: 1rem;
-  border-bottom: 2px solid var(--text);
 }
 
 .paper-title {
-  font-size: 1.9rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  line-height: 1.1;
-  margin-bottom: 0.35rem;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
 }
 
-.paper-provider {
-  font-weight: 650;
+.paper-sub {
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--text-2);
 }
 
 .paper-small {
-  font-size: 0.82rem;
+  font-size: 0.75rem;
   color: var(--text-2);
 }
 
@@ -42,6 +56,7 @@
   display: grid;
   justify-items: end;
   gap: 0.6rem;
+  padding-top: 0.6rem;
 }
 
 /* Logo oikeassa yläkulmassa, enintään 160 × 64 px mittasuhteet säilyttäen. */
@@ -55,7 +70,7 @@
 
 .paper-meta {
   display: grid;
-  gap: 0.15rem;
+  gap: 0.05rem;
   margin: 0;
   text-align: right;
 }
@@ -63,17 +78,20 @@
 .paper-meta div {
   display: flex;
   justify-content: flex-end;
-  gap: 0.75rem;
+  align-items: baseline;
+  gap: 0.4rem;
 }
 
 .paper-meta dt {
+  font-size: 0.75rem;
   color: var(--text-2);
 }
 
 .paper-meta dd {
   margin: 0;
   font-family: var(--mono);
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .paper-parties {
@@ -87,33 +105,33 @@
 }
 
 .paper-label {
-  font-size: 0.72rem;
-  font-weight: 750;
-  letter-spacing: 0.1em;
+  margin-bottom: 0.25rem;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-2);
-  margin-bottom: 0.3rem;
+  color: var(--accent);
 }
 
-.paper-table,
-.summary {
+/* Rivitaulukko */
+.paper-table {
   width: 100%;
   border-collapse: collapse;
 }
 
 .paper-table th {
-  font-size: 0.72rem;
-  font-weight: 750;
-  letter-spacing: 0.06em;
+  padding: 0.35rem 0.4rem;
+  border-bottom: 1px solid var(--text);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: left;
   text-transform: uppercase;
   color: var(--text-2);
-  text-align: left;
-  padding: 0.4rem 0.4rem;
-  border-bottom: 2px solid var(--text);
 }
 
 .paper-table td {
-  padding: 0.5rem 0.4rem;
+  padding: 0.4rem 0.4rem;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
@@ -127,49 +145,82 @@
   overflow-wrap: anywhere;
 }
 
+/* Yhteenveto */
 .summary {
-  width: auto;
-  min-width: 60%;
+  display: grid;
+  gap: 0.5rem;
+  width: min(100%, 19rem);
   margin-left: auto;
 }
 
-.summary th {
-  text-align: left;
-  font-weight: 500;
-  padding: 0.3rem 0.75rem;
+.summary-rows {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0 0.9rem;
 }
 
-.summary td {
-  text-align: right;
-  padding: 0.3rem 0.75rem;
+.summary-rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.summary-rows dd {
+  margin: 0;
   white-space: nowrap;
 }
 
-.total-row th,
-.total-row td {
+.total-box {
+  --s: 3px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0.9rem;
   background: var(--text);
   color: #fff;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.total-sum {
   font-size: 1.05rem;
-  padding-block: 0.6rem;
-}
-
-.total-row td {
   color: var(--lime);
+  white-space: nowrap;
 }
 
+/* Muut kulut, eivät sisälly hintaan */
 .extra-costs {
-  border: 1px dashed var(--text-2);
   padding: 0.85rem 1rem;
+  background: #f1f0fd;
 }
 
 .extra-costs ul {
-  margin: 0 0 0.4rem;
-  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.1rem;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.extra-costs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.extra-costs .cost {
+  white-space: nowrap;
 }
 
 .vat-zero {
-  font-size: 0.85rem;
+  font-size: 0.78rem;
+}
+
+.notes {
+  font-size: 0.78rem;
+  color: var(--text-2);
 }
 
 .pre-line {
@@ -178,22 +229,29 @@
 }
 
 .paper-foot {
-  padding-top: 0.75rem;
+  padding-top: 0.6rem;
   border-top: 1px solid var(--border);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   color: var(--text-2);
-  text-align: center;
 }
 
 @media (max-width: 560px) {
   .paper {
-    padding: 1.1rem;
-    font-size: 0.8rem;
+    padding: 1.25rem 1rem 1rem;
+    font-size: 0.75rem;
     box-shadow: 6px 6px 0 var(--text);
+  }
+
+  .paper-tag {
+    right: -6px;
   }
 
   .paper-title {
     font-size: 1.5rem;
+  }
+
+  .paper-head-side {
+    justify-items: start;
   }
 
   .paper-meta {
@@ -202,10 +260,6 @@
 
   .paper-meta div {
     justify-content: flex-start;
-  }
-
-  .paper-head-side {
-    justify-items: start;
   }
 
   .paper-logo {
@@ -218,15 +272,21 @@
   }
 
   .summary {
-    min-width: 100%;
+    width: 100%;
   }
 }
 
-/* Tulostus: vain paperi A4-sivulle, ei käyttöliittymää, varjoja eikä taustaa. */
+/* Tulostus: vain paperi A4-sivulle, ei käyttöliittymää eikä varjoja. */
 @media print {
   @page {
     size: A4;
-    margin: 15mm;
+    margin: 15mm 15mm 18mm;
+
+    @bottom-right {
+      content: 'Sivu ' counter(page) '/' counter(pages);
+      font: 7pt system-ui, sans-serif;
+      color: #5b5f7e;
+    }
   }
 
   :root,
@@ -238,7 +298,8 @@
   .form-col,
   .site-footer,
   .mobile-bar,
-  .modal {
+  .modal,
+  .paper-tag {
     display: none !important;
   }
 
@@ -263,8 +324,7 @@
     padding: 0;
     border: 0;
     box-shadow: none;
-    font-size: 10pt;
-    color: #000;
+    font-size: 9pt;
   }
 
   .paper-table thead {
@@ -280,11 +340,10 @@
     break-inside: avoid;
   }
 
-  /* Tulosteessa ei värillisiä taustoja: summa erotetaan reunaviivalla. */
-  .total-row th,
-  .total-row td {
-    background: none;
-    color: #000;
-    border-top: 2px solid #000;
+  /* Mallin mukaisesti Yhteensä tummana ja kululaatikko vaaleana myös PDF:ssä. */
+  .total-box,
+  .extra-costs {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

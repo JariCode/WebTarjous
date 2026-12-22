@@ -1,13 +1,17 @@
 import { useId, useState, type ReactNode } from 'react';
 import type { LineField, LineInput } from '../types';
 import { parseLine } from '../lib/calc';
-import { formatCents } from '../lib/format';
+import { formatCents, formatQuantityWithUnit } from '../lib/format';
 import { Card } from './Card';
 import { TextField } from './Field';
 
 // Geneerinen props-tyyppi: T voi olla LineInput tai sitä laajempi tyyppi (esim. ExpenseLineInput).
 interface LinesCardProps<T extends LineInput> {
   title: string;
+  /** Asettelun muunnelma: kuluilla on lisäksi maksajasarake. */
+  variant: 'work' | 'expense';
+  addLabel: string;
+  priceHeader: string;
   lines: T[];
   onChange: (lines: T[]) => void;
   createLine: () => T;
@@ -20,6 +24,9 @@ interface LinesCardProps<T extends LineInput> {
 
 export function LinesCard<T extends LineInput>({
   title,
+  variant,
+  addLabel,
+  priceHeader,
   lines,
   onChange,
   createLine,
@@ -47,25 +54,39 @@ export function LinesCard<T extends LineInput>({
 
   return (
     <Card title={title}>
-      {lines.length === 0 && <p className="empty-text">{emptyText}</p>}
-      <ol className="line-list">
-        {lines.map((line, index) => (
-          <LineRow
-            key={line.id}
-            line={line}
-            index={index}
-            showAllErrors={showAllErrors}
-            vatListId={vatListId}
-            autoFocus={line.id === addedId}
-            onUpdate={(patch) => updateLine(line.id, patch)}
-            onRemove={() => removeLine(line.id)}
-            extra={renderExtra?.(line, (patch) => updateLine(line.id, patch), index)}
-          />
-        ))}
-      </ol>
-      <button type="button" className="btn btn-secondary pixel" onClick={addLine}>
-        + Lisää rivi
-      </button>
+      <div className={`lines lines-${variant}`}>
+        {lines.length === 0 ? (
+          <p className="empty-text">{emptyText}</p>
+        ) : (
+          // Sarakeotsikot leveässä näkymässä. Ruudunlukija saa kenttien omat labelit.
+          <div className="line-header" aria-hidden="true">
+            <span className="h-desc">Kuvaus</span>
+            <span className="h-qty">Määrä</span>
+            <span className="h-unit">Yks.</span>
+            <span className="h-price">{priceHeader}</span>
+            <span className="h-vat">ALV %</span>
+            {variant === 'expense' && <span className="h-payer">Maksaja</span>}
+          </div>
+        )}
+        <ol className="line-list">
+          {lines.map((line, index) => (
+            <LineRow
+              key={line.id}
+              line={line}
+              index={index}
+              showAllErrors={showAllErrors}
+              vatListId={vatListId}
+              autoFocus={line.id === addedId}
+              onUpdate={(patch) => updateLine(line.id, patch)}
+              onRemove={() => removeLine(line.id)}
+              extra={renderExtra?.(line, (patch) => updateLine(line.id, patch), index)}
+            />
+          ))}
+        </ol>
+        <button type="button" className="btn btn-add" onClick={addLine}>
+          + {addLabel}
+        </button>
+      </div>
     </Card>
   );
 }
@@ -110,20 +131,9 @@ function LineRow<T extends LineInput>({
   return (
     <li className="line-card">
       <fieldset className="line-fieldset" aria-labelledby={legendId}>
-        <div className="line-head">
-          <span id={legendId} className="line-number">
-            Rivi {index + 1}
-          </span>
-          <span className="line-total num">{parsed ? formatCents(parsed.totalCents) : '–'}</span>
-          <button
-            type="button"
-            className="btn btn-ghost pixel"
-            onClick={onRemove}
-            aria-label={`Poista rivi ${index + 1}`}
-          >
-            Poista
-          </button>
-        </div>
+        <span id={legendId} className="visually-hidden">
+          Rivi {index + 1}
+        </span>
         <div className="line-grid">
           <TextField
             label="Kuvaus"
@@ -142,12 +152,14 @@ function LineRow<T extends LineInput>({
             value={line.quantity}
             onChange={(text) => set('quantity', text)}
             error={visibleError('quantity', line.quantity)}
+            className="line-qty"
           />
           <TextField
             label="Yksikkö"
             value={line.unit}
             onChange={(text) => set('unit', text)}
-            placeholder="kpl, h, kk, v"
+            placeholder="kpl"
+            className="line-unit"
           />
           <TextField
             label="Hinta (ilman ALV, €)"
@@ -157,18 +169,37 @@ function LineRow<T extends LineInput>({
             onChange={(text) => set('price', text)}
             placeholder="0,00"
             error={visibleError('price', line.price)}
+            className="line-price"
           />
           <TextField
             label="ALV %"
             numeric
             inputMode="decimal"
             list={vatListId}
+            suffix="%"
             value={line.vatRate}
             onChange={(text) => set('vatRate', text)}
             error={visibleError('vatRate', line.vatRate)}
+            className="line-vat"
           />
+          {extra && <div className="line-payer">{extra}</div>}
+          {/* Kapeassa näkymässä rivikortin yhteenveto: "1 kpl × 390,00 €" ja rivin summa. */}
+          <div className="line-sum">
+            <span className="line-calc num">
+              {parsed ? `${formatQuantityWithUnit(parsed.quantityMilli, parsed.unit)} × ${formatCents(parsed.priceCents)}` : '–'}
+            </span>
+            <span className="line-total num">{parsed ? formatCents(parsed.totalCents) : ''}</span>
+          </div>
+          <button
+            type="button"
+            className="btn btn-ghost pixel line-remove"
+            onClick={onRemove}
+            aria-label={`Poista rivi ${index + 1}`}
+            title="Poista rivi"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
         </div>
-        {extra}
       </fieldset>
     </li>
   );

@@ -25,11 +25,16 @@ export function Preview({ quote, totals }: PreviewProps) {
 
   return (
     <article className="paper" aria-label="Tarjouksen esikatselu">
+      <span className="paper-tag" aria-hidden="true">
+        Esikatselu = PDF
+      </span>
       <header className="paper-head">
         <div>
           <h2 className="paper-title">TARJOUS</h2>
-          <p className="paper-provider">{provider.name.trim() || <span className="muted">Tarjoajan nimi</span>}</p>
-          {provider.businessId.trim() && <p className="paper-small">Y-tunnus {provider.businessId.trim()}</p>}
+          <p className="paper-sub">
+            {provider.name.trim() || <span className="muted">Tarjoajan nimi</span>}
+            {provider.businessId.trim() && ` · ${provider.businessId.trim()}`}
+          </p>
         </div>
         <div className="paper-head-side">
         {quote.logo && (
@@ -47,7 +52,7 @@ export function Preview({ quote, totals }: PreviewProps) {
             <dd>{isValidIsoDate(offer.date) ? formatDateFi(offer.date) : '–'}</dd>
           </div>
           <div>
-            <dt>Voimassa asti</dt>
+            <dt>Voimassa</dt>
             <dd>{validUntil ? formatDateFi(validUntil) : '–'}</dd>
           </div>
         </dl>
@@ -101,27 +106,27 @@ export function Preview({ quote, totals }: PreviewProps) {
         </tbody>
       </table>
 
-      <table className="summary">
-        <tbody>
-          <tr>
-            <th scope="row">Veroton yhteensä</th>
-            <td className="num">{formatCents(totals.netCents)}</td>
-          </tr>
+      <div className="summary">
+        <dl className="summary-rows">
+          <div>
+            <dt>Veroton yhteensä</dt>
+            <dd className="num">{formatCents(totals.netCents)}</dd>
+          </div>
           {totals.vatGroups.map((group) => (
-            <tr key={group.vatBasisPoints}>
-              <th scope="row">ALV {formatVatRate(group.vatBasisPoints)} %</th>
-              <td className="num">{formatCents(group.vatCents)}</td>
-            </tr>
+            <div key={group.vatBasisPoints}>
+              <dt>ALV {formatVatRate(group.vatBasisPoints)} %</dt>
+              <dd className="num">{formatCents(group.vatCents)}</dd>
+            </div>
           ))}
-          <tr className="total-row">
-            <th scope="row">Yhteensä</th>
-            <td className="num">
-              {/* aria-live: ruudunlukija kertoo summan muuttuessa. */}
-              <span aria-live="polite">{formatCents(totals.grossCents)}</span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+        </dl>
+        <div className="total-box pixel">
+          <span>Yhteensä</span>
+          {/* aria-live: ruudunlukija kertoo summan muuttuessa. */}
+          <span className="total-sum num" aria-live="polite">
+            {formatCents(totals.grossCents)}
+          </span>
+        </div>
+      </div>
 
       {totals.customerLines.length > 0 && (
         <section className="extra-costs">
@@ -129,7 +134,7 @@ export function Preview({ quote, totals }: PreviewProps) {
           <ul>
             {totals.customerLines.map((line) => (
               <li key={line.id}>
-                <span>{line.description}</span> <span className="num">{customerCostText(line)}</span>
+                <span>{line.description}</span> <span className="num cost">{customerCostText(line)}</span>
               </li>
             ))}
           </ul>
@@ -141,7 +146,7 @@ export function Preview({ quote, totals }: PreviewProps) {
 
       {notes && (
         <section className="notes">
-          <h3 className="paper-label">Lisätiedot</h3>
+          <h3 className="visually-hidden">Lisätiedot</h3>
           <p className="pre-line">{notes}</p>
         </section>
       )}

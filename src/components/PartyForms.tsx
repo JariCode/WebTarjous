@@ -19,7 +19,7 @@ interface ProviderFormProps {
 export function ProviderForm({ value, onChange, showAllErrors, logo, onLogoChange }: ProviderFormProps) {
   return (
     <Card title="Tarjoaja">
-      <div className="grid-2">
+      <div className="stack">
         <TextField
           label="Nimi"
           required
@@ -67,7 +67,7 @@ interface CustomerFormProps {
 export function CustomerForm({ value, onChange, showAllErrors }: CustomerFormProps) {
   return (
     <Card title="Asiakas">
-      <div className="grid-2">
+      <div className="stack">
         <TextField
           label="Nimi"
           required
@@ -90,7 +90,6 @@ export function CustomerForm({ value, onChange, showAllErrors }: CustomerFormPro
           onChange={(text) => onChange('email', text)}
           placeholder="asiakas@example.com"
           error={emailError(value.email)}
-          className="span-2"
         />
       </div>
     </Card>
@@ -108,7 +107,7 @@ export function OfferForm({ value, onChange }: OfferFormProps) {
 
   return (
     <Card title="Tarjous">
-      <div className="grid-2">
+      <div className="grid-3">
         <TextField
           label="Tarjouksen numero"
           value={value.number}
@@ -129,8 +128,9 @@ export function OfferForm({ value, onChange }: OfferFormProps) {
           value={value.validDays}
           onChange={(text) => onChange('validDays', text)}
           error={validDaysError(value.validDays)}
+          suffix="päivää"
           after={endDate ? `${formatDateFi(endDate)} asti` : ''}
-          className="span-2 field-days"
+          className="field-days"
         />
       </div>
     </Card>

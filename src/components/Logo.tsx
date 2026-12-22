@@ -21,13 +21,11 @@ export function Logo() {
   return (
     <div className="logo">
       <LogoMark />
-      <div>
-        <p className="logo-name">
-          <span className="logo-web">Web</span>
-          <span className="logo-tarjous">Tarjous</span>
-        </p>
-        <p className="logo-tagline">Tarjoukset verkkopalveluille</p>
-      </div>
+      <h1 className="logo-name">
+        <span className="logo-web">Web</span>
+        <span className="logo-tarjous">Tarjous</span>
+      </h1>
+      <p className="logo-tagline">Tarjoukset verkkopalveluille</p>
     </div>
   );
 }

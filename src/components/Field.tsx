@@ -14,6 +14,8 @@ interface TextFieldProps {
   autoComplete?: string;
   placeholder?: string;
   list?: string;
+  /** Yksikkö heti kentän perässä, esim. "%" tai "päivää". */
+  suffix?: string;
   /** Kentän viereen näytettävä teksti, esim. laskettu päättymispäivä. */
   after?: ReactNode;
   numeric?: boolean;
@@ -32,6 +34,7 @@ export function TextField({
   autoComplete,
   placeholder,
   list,
+  suffix,
   after,
   numeric = false,
   autoFocus,
@@ -65,6 +68,11 @@ export function TextField({
           aria-describedby={describedBy}
           onChange={(event) => onChange(event.target.value)}
         />
+        {suffix && (
+          <span className="field-suffix" aria-hidden="true">
+            {suffix}
+          </span>
+        )}
         {after !== undefined && (
           <span id={afterId} className="field-after">
             {after}

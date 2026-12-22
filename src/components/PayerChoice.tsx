@@ -17,7 +17,7 @@ export function PayerChoice({ value, onChange }: PayerChoiceProps) {
   const name = useId();
   return (
     <fieldset className="payer">
-      <legend className="field-label">Kuka maksaa</legend>
+      <legend className="visually-hidden">Kuka maksaa</legend>
       <div className="segmented">
         {OPTIONS.map((option) => (
           <label key={option.value} className="segment">

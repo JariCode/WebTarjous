@@ -13,7 +13,7 @@ export function MobileBar({ grossCents, onPrint }: MobileBarProps) {
         <span className="mobile-bar-label">Yhteensä</span>
         <span className="mobile-bar-sum num">{formatCents(grossCents)}</span>
       </div>
-      <button type="button" className="btn btn-lime pixel" onClick={onPrint} aria-label="Tulosta PDF">
+      <button type="button" className="btn btn-primary pixel" onClick={onPrint} aria-label="Tulosta PDF">
         PDF
       </button>
     </div>
