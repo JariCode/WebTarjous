@@ -1,0 +1,267 @@
+/* Tarjouspaperi: näytöllä esikatselu, tulosteessa ainoa näkyvä osa. */
+.paper {
+  display: grid;
+  gap: 1.4rem;
+  padding: 2rem;
+  background: #fff;
+  color: var(--text);
+  border: 2px solid var(--text);
+  box-shadow: 10px 10px 0 var(--text);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.paper-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--text);
+}
+
+.paper-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
+}
+
+.paper-provider {
+  font-weight: 650;
+}
+
+.paper-small {
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+
+.paper-meta {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  text-align: right;
+}
+
+.paper-meta div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.paper-meta dt {
+  color: var(--text-2);
+}
+
+.paper-meta dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.paper-parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.paper-parties p {
+  overflow-wrap: anywhere;
+}
+
+.paper-label {
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-bottom: 0.3rem;
+}
+
+.paper-table,
+.summary {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.paper-table th {
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  text-align: left;
+  padding: 0.4rem 0.4rem;
+  border-bottom: 2px solid var(--text);
+}
+
+.paper-table td {
+  padding: 0.5rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.paper-table .right {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.paper-table .desc {
+  overflow-wrap: anywhere;
+}
+
+.summary {
+  width: auto;
+  min-width: 60%;
+  margin-left: auto;
+}
+
+.summary th {
+  text-align: left;
+  font-weight: 500;
+  padding: 0.3rem 0.75rem;
+}
+
+.summary td {
+  text-align: right;
+  padding: 0.3rem 0.75rem;
+  white-space: nowrap;
+}
+
+.total-row th,
+.total-row td {
+  background: var(--text);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding-block: 0.6rem;
+}
+
+.total-row td {
+  color: var(--lime);
+}
+
+.extra-costs {
+  border: 1px dashed var(--text-2);
+  padding: 0.85rem 1rem;
+}
+
+.extra-costs ul {
+  margin: 0 0 0.4rem;
+  padding-left: 1.1rem;
+}
+
+.vat-zero {
+  font-size: 0.85rem;
+}
+
+.pre-line {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.paper-foot {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--text-2);
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .paper {
+    padding: 1.1rem;
+    font-size: 0.8rem;
+    box-shadow: 6px 6px 0 var(--text);
+  }
+
+  .paper-title {
+    font-size: 1.5rem;
+  }
+
+  .paper-meta {
+    text-align: left;
+  }
+
+  .paper-meta div {
+    justify-content: flex-start;
+  }
+
+  .paper-table th,
+  .paper-table td {
+    padding-inline: 0.2rem;
+  }
+
+  .summary {
+    min-width: 100%;
+  }
+}
+
+/* Tulostus: vain paperi A4-sivulle, ei käyttöliittymää, varjoja eikä taustaa. */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  :root,
+  body {
+    background: #fff !important;
+  }
+
+  .topbar,
+  .form-col,
+  .site-footer,
+  .mobile-bar,
+  .modal {
+    display: none !important;
+  }
+
+  .app {
+    padding: 0 !important;
+  }
+
+  .layout {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .preview-col {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .paper {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    font-size: 10pt;
+    color: #000;
+  }
+
+  .paper-table thead {
+    display: table-header-group;
+  }
+
+  .paper-table tr,
+  .summary,
+  .extra-costs,
+  .vat-zero,
+  .notes,
+  .paper-parties {
+    break-inside: avoid;
+  }
+
+  /* Tulosteessa ei värillisiä taustoja: summa erotetaan reunaviivalla. */
+  .total-row th,
+  .total-row td {
+    background: none;
+    color: #000;
+    border-top: 2px solid #000;
+  }
+}

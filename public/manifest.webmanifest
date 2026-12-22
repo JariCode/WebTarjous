@@ -1,0 +1,16 @@
+{
+  "name": "WebTarjous",
+  "short_name": "WebTarjous",
+  "description": "Laadi selkeä tarjous verkkopalveluille ja tulosta se PDF:ksi.",
+  "lang": "fi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#EEF0F8",
+  "theme_color": "#EEF0F8",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
