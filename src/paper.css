@@ -144,7 +144,12 @@
 }
 
 .paper-table .desc {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+
+/* Rivin tiivistelmä näkyy vain kapealla näytöllä. */
+.paper-table .row-compact {
+  display: none;
 }
 
 /* Yhteenveto */
@@ -293,14 +298,61 @@
   }
 }
 
-/* Puhelimella pienempi taulukko, jotta se mahtuu paperiin. Ei koske tulostetta. */
+/*
+ * Puhelimella rivit pinottuina: kuvaus omalla rivillään, sen alla tiivistelmä
+ * ja oikealla rivin yhteensä. Ei koske tulostetta.
+ */
 @media screen and (max-width: 479px) {
-  .paper-table th {
-    font-size: 0.58rem;
+  .paper-table,
+  .paper-table tbody {
+    display: block;
+  }
+
+  /* Otsikot ja erilliset sarakkeet piilossa näkyvistä, mutta ruudunlukija lukee ne. */
+  .paper-table thead,
+  .paper-table td.right:not(:last-child) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .paper-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    padding: 0.4rem 0.2rem;
+    border-bottom: 1px solid var(--border);
   }
 
   .paper-table td {
-    font-size: 0.68rem;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .paper-table .desc,
+  .paper-table td.muted {
+    grid-column: 1 / -1;
+  }
+
+  .paper-table .row-compact {
+    display: block;
+    color: var(--text-2);
+  }
+
+  /* Tiivistelmän osat pysyvät ehjinä, mutta niiden välissä rivi saa vaihtua. */
+  .paper-table .row-compact span {
+    white-space: nowrap;
+  }
+
+  .paper-table td.right:last-child {
+    padding-left: 0;
+    align-self: end;
   }
 }
 
