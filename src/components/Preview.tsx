@@ -9,14 +9,22 @@ interface PreviewProps {
   totals: QuoteTotals;
 }
 
-/** Asiakkaan maksaman kulun teksti verollisena, esim. "8,66 € / kk (sis. ALV 25,5 %)". */
-function customerCostText(line: ParsedLine): string {
+/**
+ * Asiakkaan maksaman kulun teksti verollisena kahtena osana, jotta ALV-osa voi
+ * siirtyä kapealla näytöllä hinnan alle: "8,66 € / kk" ja "(sis. ALV 25,5 %)".
+ */
+function customerCostParts(line: ParsedLine): { price: string; vat: string } {
   const amount = line.quantityMilli === 1000 ? '' : `${formatQuantity(line.quantityMilli)} × `;
   const unit = line.unit ? ` / ${line.unit}` : '';
   const grossCents = line.priceCents + vatCents(line.priceCents, line.vatBasisPoints);
   const rate = formatVatRate(line.vatBasisPoints);
   const vat = line.vatBasisPoints > 0 ? `(sis. ALV ${rate} %)` : `(ALV ${rate} %)`;
-  return `${amount}${formatCents(grossCents)}${unit} ${vat}`;
+  return { price: `${amount}${formatCents(grossCents)}${unit}`, vat };
+}
+
+/** Sitoo §-viittauksen yhteen, ettei esim. "AVL 3 §" katkea rivin vaihtuessa. */
+function keepSectionTogether(text: string): string {
+  return text.replace(/\s+(?=§)/g, '\u00A0').replace(/\s+(?=\d+\s*§)/g, '\u00A0');
 }
 
 /** Tarjous paperina. Tämä on ainoa osa, joka tulostuu PDF:ään. */
@@ -110,38 +118,48 @@ export function Preview({ quote, totals }: PreviewProps) {
         </tbody>
       </table>
 
-      <div className="summary">
-        <dl className="summary-rows">
-          <div>
-            <dt>Veroton yhteensä</dt>
-            <dd className="num">{formatCents(totals.netCents)}</dd>
-          </div>
-          {totals.vatGroups.map((group) => (
-            <div key={group.vatBasisPoints}>
-              <dt>ALV {formatVatRate(group.vatBasisPoints)} %</dt>
-              <dd className="num">{formatCents(group.vatCents)}</dd>
+      <div className="summary-block">
+        <div className="summary">
+          <dl className="summary-rows">
+            <div>
+              <dt>Veroton yhteensä</dt>
+              <dd className="num">{formatCents(totals.netCents)}</dd>
             </div>
-          ))}
-        </dl>
-        <div className="total-box pixel">
-          <span>Yhteensä</span>
-          {/* aria-live: ruudunlukija kertoo summan muuttuessa. */}
-          <span className="total-sum num" aria-live="polite">
-            {formatCents(totals.grossCents)}
-          </span>
+            {totals.vatGroups.map((group) => (
+              <div key={group.vatBasisPoints}>
+                <dt>ALV {formatVatRate(group.vatBasisPoints)} %</dt>
+                <dd className="num">{formatCents(group.vatCents)}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="total-box pixel">
+            <span>Yhteensä</span>
+            {/* aria-live: ruudunlukija kertoo summan muuttuessa. */}
+            <span className="total-sum num" aria-live="polite">
+              {formatCents(totals.grossCents)}
+            </span>
+          </div>
         </div>
-        {totals.hasZeroVat && vatReason && <p className="vat-zero">ALV 0 %: {vatReason}</p>}
+        {totals.hasZeroVat && vatReason && (
+          <p className="vat-zero">ALV{'\u00A0'}0{'\u00A0'}%: {keepSectionTogether(vatReason)}</p>
+        )}
       </div>
 
       {totals.customerLines.length > 0 && (
         <section className="extra-costs">
           <h3 className="paper-label">Muut kulut, eivät sisälly hintaan (arvio)</h3>
           <ul>
-            {totals.customerLines.map((line) => (
-              <li key={line.id}>
-                <span>{line.description}</span> <span className="num cost">{customerCostText(line)}</span>
-              </li>
-            ))}
+            {totals.customerLines.map((line) => {
+              const cost = customerCostParts(line);
+              return (
+                <li key={line.id}>
+                  <span className="cost-desc">{line.description}</span>{' '}
+                  <span className="num cost">
+                    <span className="cost-part">{cost.price}</span> <span className="cost-part">{cost.vat}</span>
+                  </span>
+                </li>
+              );
+            })}
           </ul>
           <p className="paper-small">Asiakas maksaa nämä suoraan palveluntarjoajalle.</p>
         </section>

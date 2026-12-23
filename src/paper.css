@@ -204,20 +204,46 @@
   list-style: none;
 }
 
+/* Kuvaus vasemmalla, hinta oikealla. Jos hinta ei mahdu, se siirtyy kuvauksen alle oikeaan reunaan. */
 .extra-costs li {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
+  column-gap: 1rem;
+}
+
+.extra-costs .cost-desc {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .extra-costs .cost {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* Hinta ja ALV-osa pysyvät kumpikin ehjinä, mutta ALV-osa saa siirtyä hinnan alle. */
+.extra-costs .cost-part {
   white-space: nowrap;
 }
 
-/* Summien alla, sisennetty samaan linjaan summarivien kanssa. */
+/* Summat ja ALV 0 % -peruste yhdessä, pieni väli Yhteensä-palkin ja perusteen välissä. */
+.summary-block {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Koko paperin levyinen ja oikealle tasattu, jotta peruste mahtuu yhdelle riville. */
 .vat-zero {
   padding: 0 0.9rem;
   font-size: 0.78rem;
+  text-align: right;
+}
+
+@media screen and (max-width: 640px) {
+  .vat-zero {
+    text-align: left;
+  }
 }
 
 .notes {
@@ -334,7 +360,7 @@
   }
 
   .paper-table tr,
-  .summary,
+  .summary-block,
   .extra-costs,
   .vat-zero,
   .notes,
