@@ -130,6 +130,7 @@ export function Preview({ quote, totals }: PreviewProps) {
             {formatCents(totals.grossCents)}
           </span>
         </div>
+        {totals.hasZeroVat && vatReason && <p className="vat-zero">ALV 0 %: {vatReason}</p>}
       </div>
 
       {totals.customerLines.length > 0 && (
@@ -145,8 +146,6 @@ export function Preview({ quote, totals }: PreviewProps) {
           <p className="paper-small">Asiakas maksaa nämä suoraan palveluntarjoajalle.</p>
         </section>
       )}
-
-      {totals.hasZeroVat && vatReason && <p className="vat-zero">ALV 0 %: {vatReason}</p>}
 
       {notes && (
         <section className="notes">

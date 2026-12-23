@@ -214,7 +214,9 @@
   white-space: nowrap;
 }
 
+/* Summien alla, sisennetty samaan linjaan summarivien kanssa. */
 .vat-zero {
+  padding: 0 0.9rem;
   font-size: 0.78rem;
 }
 
