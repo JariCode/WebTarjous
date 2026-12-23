@@ -229,23 +229,10 @@
   white-space: nowrap;
 }
 
-/* Summat ja ALV 0 % -peruste yhdessä, pieni väli Yhteensä-palkin ja perusteen välissä. */
-.summary-block {
-  display: grid;
-  gap: 0.5rem;
-}
-
-/* Koko paperin levyinen ja oikealle tasattu, jotta peruste mahtuu yhdelle riville. */
+/* Summasarakkeessa Yhteensä-palkin alla, samassa linjassa kuin "Veroton yhteensä". */
 .vat-zero {
   padding: 0 0.9rem;
   font-size: 0.78rem;
-  text-align: right;
-}
-
-@media screen and (max-width: 640px) {
-  .vat-zero {
-    text-align: left;
-  }
 }
 
 .notes {
@@ -373,7 +360,7 @@
   }
 
   .paper-table tr,
-  .summary-block,
+  .summary,
   .extra-costs,
   .vat-zero,
   .notes,

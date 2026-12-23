@@ -118,27 +118,25 @@ export function Preview({ quote, totals }: PreviewProps) {
         </tbody>
       </table>
 
-      <div className="summary-block">
-        <div className="summary">
-          <dl className="summary-rows">
-            <div>
-              <dt>Veroton yhteensä</dt>
-              <dd className="num">{formatCents(totals.netCents)}</dd>
-            </div>
-            {totals.vatGroups.map((group) => (
-              <div key={group.vatBasisPoints}>
-                <dt>ALV {formatVatRate(group.vatBasisPoints)} %</dt>
-                <dd className="num">{formatCents(group.vatCents)}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="total-box pixel">
-            <span>Yhteensä</span>
-            {/* aria-live: ruudunlukija kertoo summan muuttuessa. */}
-            <span className="total-sum num" aria-live="polite">
-              {formatCents(totals.grossCents)}
-            </span>
+      <div className="summary">
+        <dl className="summary-rows">
+          <div>
+            <dt>Veroton yhteensä</dt>
+            <dd className="num">{formatCents(totals.netCents)}</dd>
           </div>
+          {totals.vatGroups.map((group) => (
+            <div key={group.vatBasisPoints}>
+              <dt>ALV {formatVatRate(group.vatBasisPoints)} %</dt>
+              <dd className="num">{formatCents(group.vatCents)}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="total-box pixel">
+          <span>Yhteensä</span>
+          {/* aria-live: ruudunlukija kertoo summan muuttuessa. */}
+          <span className="total-sum num" aria-live="polite">
+            {formatCents(totals.grossCents)}
+          </span>
         </div>
         {totals.hasZeroVat && vatReason && (
           <p className="vat-zero">ALV{'\u00A0'}0{'\u00A0'}%: {keepSectionTogether(vatReason)}</p>
