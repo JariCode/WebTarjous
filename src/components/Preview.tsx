@@ -111,11 +111,11 @@ export function Preview({ quote, totals }: PreviewProps) {
                 <td className="right num">{formatQuantityWithUnit(line.quantityMilli, line.unit)}</td>
                 <td className="right num">{formatCents(line.priceCents)}</td>
                 <td className="right num">{formatVatRate(line.vatBasisPoints)} %</td>
-                {/* Kapean näytön tiivistelmä, esim. "1 kpl × 1 290,00 € · ALV 25,5 %". Ruudunlukija lukee sarakkeet. */}
+                {/* Kapean näytön tiivistelmä, esim. "1 kpl × 1 290,00 €, ALV 25,5 %". Ruudunlukija lukee sarakkeet. */}
                 <td className="row-compact num" aria-hidden="true">
                   <span>{formatQuantityWithUnit(line.quantityMilli, line.unit)}</span>{' '}
-                  <span>× {formatCents(line.priceCents)}</span>{' '}
-                  <span>· ALV {formatVatRate(line.vatBasisPoints)} %</span>
+                  <span>× {formatCents(line.priceCents)},</span>{' '}
+                  <span>ALV {formatVatRate(line.vatBasisPoints)} %</span>
                 </td>
                 <td className="right num">{formatCents(line.totalCents)}</td>
               </tr>

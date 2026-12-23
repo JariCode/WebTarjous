@@ -1,5 +1,6 @@
 /* Tarjouspaperi: näytöllä esikatselu, tulosteessa ainoa näkyvä osa. */
 .paper {
+  container: paper / inline-size;
   position: relative;
   display: grid;
   gap: 1.25rem;
@@ -144,7 +145,7 @@
 }
 
 .paper-table .desc {
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 /* Rivin tiivistelmä näkyy vain kapealla näytöllä. */
@@ -299,10 +300,10 @@
 }
 
 /*
- * Puhelimella rivit pinottuina: kuvaus omalla rivillään, sen alla tiivistelmä
- * ja oikealla rivin yhteensä. Ei koske tulostetta.
+ * Kapealla paperilla rivit pinottuina: kuvaus omalla rivillään, sen alla tiivistelmä
+ * ja oikealla rivin yhteensä. Pinoaminen riippuu paperin leveydestä, ei näytön leveydestä.
  */
-@media screen and (max-width: 479px) {
+@container paper (max-width: 460px) {
   .paper-table,
   .paper-table tbody {
     display: block;
