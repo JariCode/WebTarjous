@@ -212,10 +212,9 @@
   list-style: none;
 }
 
-/* Kuvaus vasemmalla, hinta oikealla. Jos hinta ei mahdu, se siirtyy kuvauksen alle oikeaan reunaan. */
+/* Kuvaus vasemmalla, hinta oikealla. Kapealla paperilla hinta on aina kuvauksen alla. */
 .extra-costs li {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   column-gap: 1rem;
 }
@@ -226,7 +225,8 @@
 }
 
 .extra-costs .cost {
-  margin-left: auto;
+  flex: none;
+  max-width: 70%;
   text-align: right;
 }
 
@@ -354,6 +354,21 @@
   .paper-table td.right:last-child {
     padding-left: 0;
     align-self: end;
+  }
+
+  /* Muut kulut: jokaisella rivillä kuvaus ylhäällä ja hinta sen alla vasemmassa reunassa. */
+  .extra-costs ul {
+    gap: 0.5rem;
+  }
+
+  .extra-costs li {
+    display: block;
+  }
+
+  .extra-costs .cost {
+    display: block;
+    max-width: none;
+    text-align: left;
   }
 }
 
