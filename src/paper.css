@@ -136,7 +136,9 @@
   vertical-align: top;
 }
 
+/* Vasen täyte erottaa numerosarakkeet, ettei esim. "1" ja "590,00 €" näytä luvulta "1 590,00 €". */
 .paper-table .right {
+  padding-left: 0.75rem;
   text-align: right;
   white-space: nowrap;
 }
@@ -222,7 +224,7 @@
   text-align: right;
 }
 
-/* Hinta ja ALV-osa pysyvät kumpikin ehjinä, mutta ALV-osa saa siirtyä hinnan alle. */
+/* Summa, yksikkö ja ALV-osa pysyvät kukin ehjinä, mutta niiden välissä rivi saa vaihtua. */
 .extra-costs .cost-part {
   white-space: nowrap;
 }
@@ -301,6 +303,17 @@
 
   .summary {
     width: 100%;
+  }
+}
+
+/* Puhelimella pienempi taulukko, jotta se mahtuu paperiin. Ei koske tulostetta. */
+@media screen and (max-width: 479px) {
+  .paper-table th {
+    font-size: 0.58rem;
+  }
+
+  .paper-table td {
+    font-size: 0.68rem;
   }
 }
 

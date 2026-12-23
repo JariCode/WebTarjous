@@ -10,16 +10,16 @@ interface PreviewProps {
 }
 
 /**
- * Asiakkaan maksaman kulun teksti verollisena kahtena osana, jotta ALV-osa voi
- * siirtyä kapealla näytöllä hinnan alle: "8,66 € / kk" ja "(sis. ALV 25,5 %)".
+ * Asiakkaan maksaman kulun teksti verollisena osina, jotta osat voivat siirtyä
+ * kapealla näytöllä allekkain: "8,66 €", "/ kk" ja "(sis. ALV 25,5 %)".
  */
-function customerCostParts(line: ParsedLine): { price: string; vat: string } {
+function customerCostParts(line: ParsedLine): { sum: string; unit: string; vat: string } {
   const amount = line.quantityMilli === 1000 ? '' : `${formatQuantity(line.quantityMilli)} × `;
-  const unit = line.unit ? ` / ${line.unit}` : '';
+  const unit = line.unit ? `/ ${line.unit}` : '';
   const grossCents = line.priceCents + vatCents(line.priceCents, line.vatBasisPoints);
   const rate = formatVatRate(line.vatBasisPoints);
   const vat = line.vatBasisPoints > 0 ? `(sis. ALV ${rate} %)` : `(ALV ${rate} %)`;
-  return { price: `${amount}${formatCents(grossCents)}${unit}`, vat };
+  return { sum: `${amount}${formatCents(grossCents)}`, unit, vat };
 }
 
 /** Sitoo §-viittauksen yhteen, ettei esim. "AVL 3 §" katkea rivin vaihtuessa. */
@@ -155,7 +155,13 @@ export function Preview({ quote, totals }: PreviewProps) {
                 <li key={line.id}>
                   <span className="cost-desc">{line.description}</span>{' '}
                   <span className="num cost">
-                    <span className="cost-part">{cost.price}</span> <span className="cost-part">{cost.vat}</span>
+                    <span className="cost-part">{cost.sum}</span>{' '}
+                    {cost.unit && (
+                      <>
+                        <span className="cost-part">{cost.unit}</span>{' '}
+                      </>
+                    )}
+                    <span className="cost-part">{cost.vat}</span>
                   </span>
                 </li>
               );
