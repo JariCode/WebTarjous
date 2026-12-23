@@ -1,4 +1,5 @@
 import type { ParsedLine, Quote, QuoteTotals } from '../types';
+import { vatCents } from '../lib/calc';
 import { addDaysIso, formatDateFi, isValidIsoDate } from '../lib/dates';
 import { formatCents, formatQuantity, formatQuantityWithUnit, formatVatRate } from '../lib/format';
 import { parseValidDays } from '../lib/numbers';
@@ -8,11 +9,14 @@ interface PreviewProps {
   totals: QuoteTotals;
 }
 
-/** Asiakkaan maksaman kulun teksti, esim. "6,90 € / kk". */
+/** Asiakkaan maksaman kulun teksti verollisena, esim. "8,66 € / kk (sis. ALV 25,5 %)". */
 function customerCostText(line: ParsedLine): string {
   const amount = line.quantityMilli === 1000 ? '' : `${formatQuantity(line.quantityMilli)} × `;
   const unit = line.unit ? ` / ${line.unit}` : '';
-  return `${amount}${formatCents(line.priceCents)}${unit}`;
+  const grossCents = line.priceCents + vatCents(line.priceCents, line.vatBasisPoints);
+  const rate = formatVatRate(line.vatBasisPoints);
+  const vat = line.vatBasisPoints > 0 ? `(sis. ALV ${rate} %)` : `(ALV ${rate} %)`;
+  return `${amount}${formatCents(grossCents)}${unit} ${vat}`;
 }
 
 /** Tarjous paperina. Tämä on ainoa osa, joka tulostuu PDF:ään. */

@@ -3,9 +3,7 @@ import { todayIso } from './dates';
 
 export const DEFAULT_NOTES = 'Hinnat euroina. Työ aloitetaan tilausvahvistuksen jälkeen.';
 export const DEFAULT_VAT_ZERO_REASON = 'Arvonlisäveroton vähäinen toiminta (AVL 3 §)';
-export const DEFAULT_VAT_RATE = '25,5';
 export const DEFAULT_VALID_DAYS = '30';
-export const VAT_SUGGESTIONS: readonly string[] = ['25,5', '13,5', '10', '0'];
 
 /** Yksilöllinen tunniste riville (React tarvitsee key-arvon). */
 export function newId(): string {
@@ -16,7 +14,7 @@ export function newId(): string {
 }
 
 export function createWorkLine(): LineInput {
-  return { id: newId(), description: '', quantity: '1', unit: '', price: '', vatRate: DEFAULT_VAT_RATE };
+  return { id: newId(), description: '', quantity: '1', unit: '', price: '', vatRate: '' };
 }
 
 export function createExpenseLine(): ExpenseLineInput {

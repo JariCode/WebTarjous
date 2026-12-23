@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ExpenseLineInput, LineInput, Quote } from './types';
 import { computeTotals } from './lib/calc';
-import { createEmptyQuote, createExpenseLine, createWorkLine, VAT_SUGGESTIONS } from './lib/defaults';
+import { createEmptyQuote, createExpenseLine, createWorkLine } from './lib/defaults';
 import { MAX_NOTES, MAX_VAT_REASON } from './lib/limits';
 import { loadQuote, saveQuote } from './lib/storage';
 import { getPrintProblems } from './lib/validation';
@@ -15,8 +15,6 @@ import { Modal } from './components/Modal';
 import { CustomerForm, OfferForm, ProviderForm } from './components/PartyForms';
 import { PayerChoice } from './components/PayerChoice';
 import { Preview } from './components/Preview';
-
-const VAT_LIST_ID = 'vat-suggestions';
 
 function PrinterIcon() {
   return (
@@ -123,7 +121,7 @@ export default function App() {
             onChange={(lines) => setField('workLines', lines)}
             createLine={createWorkLine}
             showAllErrors={showAllErrors}
-            vatListId={VAT_LIST_ID}
+            descriptionPlaceholder="esim. Kotisivut"
             emptyText="Ei rivejä."
           />
           <LinesCard<ExpenseLineInput>
@@ -135,7 +133,7 @@ export default function App() {
             onChange={(lines) => setField('expenseLines', lines)}
             createLine={createExpenseLine}
             showAllErrors={showAllErrors}
-            vatListId={VAT_LIST_ID}
+            descriptionPlaceholder="esim. Webhotelli"
             emptyText="Esim. webhotelli tai verkkotunnus. Valitse, sisältyykö kulu hintaan vai maksaako asiakas sen itse."
             renderExtra={(line, update) => (
               <PayerChoice value={line.payer} onChange={(payer) => update({ payer })} />
@@ -164,12 +162,6 @@ export default function App() {
               maxLength={MAX_NOTES}
             />
           </Card>
-
-          <datalist id={VAT_LIST_ID}>
-            {VAT_SUGGESTIONS.map((rate) => (
-              <option key={rate} value={rate} />
-            ))}
-          </datalist>
         </div>
 
         <aside className="preview-col" aria-label="Esikatselu">

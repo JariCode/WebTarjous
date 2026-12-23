@@ -13,7 +13,6 @@ interface TextFieldProps {
   required?: boolean;
   autoComplete?: string;
   placeholder?: string;
-  list?: string;
   /** Kentän enimmäispituus merkkeinä. */
   maxLength?: number;
   /** Yksikkö heti kentän perässä, esim. "%" tai "päivää". */
@@ -35,7 +34,6 @@ export function TextField({
   required = false,
   autoComplete,
   placeholder,
-  list,
   maxLength,
   suffix,
   after,
@@ -64,7 +62,6 @@ export function TextField({
           inputMode={inputMode}
           autoComplete={autoComplete ?? 'off'}
           placeholder={placeholder}
-          list={list}
           maxLength={maxLength}
           autoFocus={autoFocus}
           aria-required={required || undefined}

@@ -17,7 +17,8 @@ interface LinesCardProps<T extends LineInput> {
   onChange: (lines: T[]) => void;
   createLine: () => T;
   showAllErrors: boolean;
-  vatListId: string;
+  /** Kuvauskentän esimerkkiteksti, esim. "esim. Kotisivut". */
+  descriptionPlaceholder: string;
   emptyText: string;
   /** Rivikohtainen lisäosa, esim. Sisältyy / Asiakas -valinta. */
   renderExtra?: (line: T, update: (patch: Partial<T>) => void, index: number) => ReactNode;
@@ -32,7 +33,7 @@ export function LinesCard<T extends LineInput>({
   onChange,
   createLine,
   showAllErrors,
-  vatListId,
+  descriptionPlaceholder,
   emptyText,
   renderExtra,
 }: LinesCardProps<T>) {
@@ -76,7 +77,7 @@ export function LinesCard<T extends LineInput>({
               line={line}
               index={index}
               showAllErrors={showAllErrors}
-              vatListId={vatListId}
+              descriptionPlaceholder={descriptionPlaceholder}
               autoFocus={line.id === addedId}
               onUpdate={(patch) => updateLine(line.id, patch)}
               onRemove={() => removeLine(line.id)}
@@ -96,7 +97,7 @@ interface LineRowProps<T extends LineInput> {
   line: T;
   index: number;
   showAllErrors: boolean;
-  vatListId: string;
+  descriptionPlaceholder: string;
   autoFocus: boolean;
   onUpdate: (patch: Partial<T>) => void;
   onRemove: () => void;
@@ -107,7 +108,7 @@ function LineRow<T extends LineInput>({
   line,
   index,
   showAllErrors,
-  vatListId,
+  descriptionPlaceholder,
   autoFocus,
   onUpdate,
   onRemove,
@@ -142,7 +143,7 @@ function LineRow<T extends LineInput>({
             value={line.description}
             onChange={(text) => set('description', text)}
             maxLength={MAX_DESCRIPTION}
-            placeholder="esim. Verkkosivujen suunnittelu"
+            placeholder={descriptionPlaceholder}
             error={visibleError('description', line.description)}
             autoFocus={autoFocus}
             className="line-desc"
@@ -180,11 +181,11 @@ function LineRow<T extends LineInput>({
             label="ALV %"
             numeric
             inputMode="decimal"
-            list={vatListId}
             suffix="%"
             value={line.vatRate}
             onChange={(text) => set('vatRate', text)}
             maxLength={MAX_NUMBER}
+            placeholder="25,5"
             error={visibleError('vatRate', line.vatRate)}
             className="line-vat"
           />
