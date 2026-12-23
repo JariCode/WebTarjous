@@ -72,12 +72,12 @@ export function parsePrice(input: string): ParseResult<number> {
   }
 }
 
-/** ALV-prosentti sadasosina (25,5 → 2550), sallittu 0–100. */
+/** ALV-prosentti sadasosina (25,5 → 2550), sallittu 0–100. Tyhjä kenttä tarkoittaa 0 %:a. */
 export function parseVatRate(input: string): ParseResult<number> {
   const result = parseFixed(input, 2);
   switch (result.kind) {
     case 'empty':
-      return { ok: false, error: 'Anna ALV-prosentti, esim. 25,5.' };
+      return { ok: true, value: 0 };
     case 'invalid':
       return { ok: false, error: 'Anna ALV-prosentti numerona väliltä 0–100.' };
     case 'decimals':

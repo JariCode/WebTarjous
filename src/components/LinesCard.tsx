@@ -185,7 +185,7 @@ function LineRow<T extends LineInput>({
             value={line.vatRate}
             onChange={(text) => set('vatRate', text)}
             maxLength={MAX_NUMBER}
-            placeholder="25,5"
+            placeholder="0"
             error={visibleError('vatRate', line.vatRate)}
             className="line-vat"
           />
