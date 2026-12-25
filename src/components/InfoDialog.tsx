@@ -18,7 +18,7 @@ export function InfoDialog({ open, onClose }: InfoDialogProps) {
         </button>
       }
     >
-      <p>WebTarjous on ilmainen harrasteprojekti, jolla voi laatia tarjouksia verkkopalveluille.</p>
+      <p>WebTarjous on ilmainen harrasteprojekti, jolla voi laatia tarjouksia.</p>
       <p>
         Tiedot tallentuvat vain tämän selaimen välilehteen ja poistuvat, kun suljet välilehden. Mitään ei lähetetä
         minnekään, ja PDF tehdään selaimessa. Myös lisäämäsi logo pysyy vain selaimessasi.

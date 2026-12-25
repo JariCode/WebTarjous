@@ -17,7 +17,7 @@ interface LinesCardProps<T extends LineInput> {
   onChange: (lines: T[]) => void;
   createLine: () => T;
   showAllErrors: boolean;
-  /** Kuvauskentän esimerkkiteksti, esim. "esim. Kotisivut". */
+  /** Kuvauskentän esimerkkiteksti, esim. "Työ tai palvelu". */
   descriptionPlaceholder: string;
   emptyText: string;
   /** Rivikohtainen lisäosa, esim. Sisältyy / Asiakas -valinta. */

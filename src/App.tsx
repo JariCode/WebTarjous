@@ -121,7 +121,7 @@ export default function App() {
             onChange={(lines) => setField('workLines', lines)}
             createLine={createWorkLine}
             showAllErrors={showAllErrors}
-            descriptionPlaceholder="esim. Kotisivut"
+            descriptionPlaceholder="Työ tai palvelu"
             emptyText="Ei rivejä."
           />
           <LinesCard<ExpenseLineInput>
@@ -133,8 +133,8 @@ export default function App() {
             onChange={(lines) => setField('expenseLines', lines)}
             createLine={createExpenseLine}
             showAllErrors={showAllErrors}
-            descriptionPlaceholder="esim. Webhotelli"
-            emptyText="Esim. webhotelli tai verkkotunnus. Valitse, sisältyykö kulu hintaan vai maksaako asiakas sen itse."
+            descriptionPlaceholder="Kulun nimi"
+            emptyText="Lisää kulu ja valitse, sisältyykö se hintaan vai maksaako asiakas sen itse."
             renderExtra={(line, update) => (
               <PayerChoice value={line.payer} onChange={(payer) => update({ payer })} />
             )}

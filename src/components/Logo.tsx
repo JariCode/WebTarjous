@@ -25,7 +25,7 @@ export function Logo() {
         <span className="logo-web">Web</span>
         <span className="logo-tarjous">Tarjous</span>
       </h1>
-      <p className="logo-tagline">Tarjoukset verkkopalveluille</p>
+      <p className="logo-tagline">Tee tarjous ja tulosta se PDF:ksi</p>
     </div>
   );
 }

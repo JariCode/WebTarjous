@@ -171,7 +171,7 @@ export function Preview({ quote, totals }: PreviewProps) {
               );
             })}
           </ul>
-          <p className="paper-small">Asiakas maksaa nämä suoraan palveluntarjoajalle.</p>
+          <p className="paper-small">Asiakas maksaa nämä itse.</p>
         </section>
       )}
 

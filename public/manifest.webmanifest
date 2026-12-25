@@ -1,7 +1,7 @@
 {
   "name": "WebTarjous",
   "short_name": "WebTarjous",
-  "description": "Laadi selkeä tarjous verkkopalveluille ja tulosta se PDF:ksi.",
+  "description": "Ilmainen tarjouslaskuri. Täytä tiedot, laske hinta ja tulosta tarjous PDF:ksi.",
   "lang": "fi",
   "start_url": "/",
   "scope": "/",

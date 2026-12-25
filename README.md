@@ -1,6 +1,6 @@
 # WebTarjous
 
-Tarjouslaskuri verkkopalveluille. Täytä tarjoajan ja asiakkaan tiedot sekä tarjousrivit, katso valmis tarjous esikatseluna ja tulosta se PDF:ksi selaimen omalla tulostuksella.
+Yleiskäyttöinen tarjouslaskuri. Täytä tarjoajan ja asiakkaan tiedot sekä tarjousrivit, katso valmis tarjous esikatseluna ja tulosta se PDF:ksi selaimen omalla tulostuksella.
 
 ## Ominaisuudet
 
